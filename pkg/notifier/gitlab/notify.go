@@ -4,7 +4,7 @@ import (
 	"github.com/hirosassa/tfcmt-gitlab/pkg/notifier"
 	"github.com/hirosassa/tfcmt-gitlab/pkg/terraform"
 	"github.com/sirupsen/logrus"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/gitlab-org/api/client-go/v2"
 )
 
 // NotifyService handles communication with the notification related

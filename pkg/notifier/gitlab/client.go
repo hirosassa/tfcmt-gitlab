@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/hirosassa/tfcmt-gitlab/pkg/terraform"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/gitlab-org/api/client-go/v2"
 )
 
 // EnvToken is GitLab API Token

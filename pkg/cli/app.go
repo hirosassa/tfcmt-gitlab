@@ -1,7 +1,9 @@
 package cli
 
 import (
-	"github.com/urfave/cli/v2"
+	"context"
+
+	"github.com/urfave/cli/v3"
 )
 
 type LDFlags struct {
@@ -14,8 +16,8 @@ func (flags *LDFlags) AppVersion() string {
 	return flags.Version + " (" + flags.Commit + ")"
 }
 
-func New(flags *LDFlags) *cli.App {
-	app := cli.NewApp()
+func New(flags *LDFlags) *cli.Command {
+	app := &cli.Command{}
 	app.Name = "tfcmt-gitlab"
 	app.Usage = "Notify the execution result of terraform command"
 	app.Version = flags.AppVersion()
@@ -53,8 +55,8 @@ func New(flags *LDFlags) *cli.App {
 		{
 			Name:  "version",
 			Usage: "Show version",
-			Action: func(ctx *cli.Context) error {
-				cli.ShowVersion(ctx)
+			Action: func(_ context.Context, cmd *cli.Command) error {
+				cli.ShowVersion(cmd.Root())
 				return nil
 			},
 		},
