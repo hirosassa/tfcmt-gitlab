@@ -8,6 +8,12 @@
     {
       "matchUpdateTypes": ["digest"],
       "enabled": false
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "minimumReleaseAge": "7 days",
+      "schedule": ["before 9am on monday"]
     }
   ]
 }
