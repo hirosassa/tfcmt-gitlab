@@ -6,7 +6,7 @@ import (
 	"github.com/hirosassa/tfcmt-gitlab/pkg/notifier"
 	gitlabmock "github.com/hirosassa/tfcmt-gitlab/pkg/notifier/gitlab/gen"
 	"github.com/hirosassa/tfcmt-gitlab/pkg/terraform"
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/gitlab-org/api/client-go/v2"
 	"go.uber.org/mock/gomock"
 )
 
