@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/hirosassa/tfcmt-gitlab/pkg/config"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 func parseVarOpts(vars []string, varsM map[string]string) error {
@@ -19,36 +19,36 @@ func parseVarOpts(vars []string, varsM map[string]string) error {
 	return nil
 }
 
-func parseOpts(ctx *cli.Context, cfg *config.Config) error {
-	if namespace := ctx.String("namespace"); namespace != "" {
+func parseOpts(cmd *cli.Command, cfg *config.Config) error {
+	if namespace := cmd.String("namespace"); namespace != "" {
 		cfg.CI.NameSpace = namespace
 	}
 
-	if project := ctx.String("project"); project != "" {
+	if project := cmd.String("project"); project != "" {
 		cfg.CI.Project = project
 	}
 
-	if sha := ctx.String("sha"); sha != "" {
+	if sha := cmd.String("sha"); sha != "" {
 		cfg.CI.SHA = sha
 	}
 
-	if mr := ctx.Int("mr"); mr != 0 {
+	if mr := cmd.Int("mr"); mr != 0 {
 		cfg.CI.MRNumber = mr
 	}
 
-	if ctx.IsSet("patch") {
-		cfg.PlanPatch = ctx.Bool("patch")
+	if cmd.IsSet("patch") {
+		cfg.PlanPatch = cmd.Bool("patch")
 	}
 
-	if buildURL := ctx.String("build-url"); buildURL != "" {
+	if buildURL := cmd.String("build-url"); buildURL != "" {
 		cfg.CI.Link = buildURL
 	}
 
-	if ctx.IsSet("skip-no-changes") {
-		cfg.Terraform.Plan.WhenNoChanges.DisableComment = ctx.Bool("skip-no-changes")
+	if cmd.IsSet("skip-no-changes") {
+		cfg.Terraform.Plan.WhenNoChanges.DisableComment = cmd.Bool("skip-no-changes")
 	}
 
-	vars := ctx.StringSlice("var")
+	vars := cmd.StringSlice("var")
 	vm := make(map[string]string, len(vars))
 	if err := parseVarOpts(vars, vm); err != nil {
 		return err

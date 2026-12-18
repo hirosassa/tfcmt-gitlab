@@ -1,16 +1,18 @@
 package cli
 
 import (
+	"context"
+
 	"github.com/hirosassa/tfcmt-gitlab/pkg/controller"
 	"github.com/hirosassa/tfcmt-gitlab/pkg/terraform"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
-func cmdApply(ctx *cli.Context) error {
-	logLevel := ctx.String("log-level")
+func cmdApply(ctx context.Context, cmd *cli.Command) error {
+	logLevel := cmd.String("log-level")
 	setLogLevel(logLevel)
 
-	cfg, err := newConfig(ctx)
+	cfg, err := newConfig(cmd)
 	if err != nil {
 		return err
 	}
@@ -20,7 +22,7 @@ func cmdApply(ctx *cli.Context) error {
 		setLogLevel(logLevel)
 	}
 
-	if err := parseOpts(ctx, &cfg); err != nil {
+	if err := parseOpts(cmd, &cfg); err != nil {
 		return err
 	}
 
@@ -31,9 +33,9 @@ func cmdApply(ctx *cli.Context) error {
 		ParseErrorTemplate: terraform.NewApplyParseErrorTemplate(cfg.Terraform.Apply.WhenParseError.Template),
 	}
 
-	args := ctx.Args()
+	args := cmd.Args()
 
-	return t.Run(ctx.Context, controller.Command{
+	return t.Run(ctx, controller.Command{
 		Cmd:  args.First(),
 		Args: args.Tail(),
 	})
