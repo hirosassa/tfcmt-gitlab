@@ -9,7 +9,7 @@ require (
 	github.com/mattn/go-colorable v0.1.16
 	github.com/sirupsen/logrus v1.10.2
 	github.com/suzuki-shunsuke/go-findconfig v1.2.0
-	github.com/urfave/cli/v3 v3.16.0
+	github.com/urfave/cli/v3 v3.16.3
 	gitlab.com/gitlab-org/api/client-go/v2 v2.64.0
 	go.uber.org/mock v0.6.0
 	gopkg.in/yaml.v3 v3.0.1
